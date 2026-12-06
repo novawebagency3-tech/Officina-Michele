@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<title>PIT STOP Autofficina Elettrauto di Melas Michele | Vallefoglia (PU)</title>
+<meta name="description" content="Meccatronica, ottimizzazione centraline, diagnosi elettronica, restauro auto e moto d'epoca e revisioni a Vallefoglia (PU). Oltre 20 anni di esperienza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#090a0d; --panel:#111319; --line:#232733; --fg:#eceef2; --muted:#9097a6;
+    --red:#ff2a3c; --cyan:#00e5ff;
+    --head:'Chakra Petch', system-ui, sans-serif; --body:'Barlow', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+  .carbon{
+    background-color:#0e1015;
+    background-image:
+      linear-gradient(27deg,#0b0c10 5px,transparent 5px),
+      linear-gradient(207deg,#0b0c10 5px,transparent 5px),
+      linear-gradient(27deg,#14161c 5px,transparent 5px),
+      linear-gradient(207deg,#14161c 5px,transparent 5px),
+      linear-gradient(90deg,#101217 10px,transparent 10px),
+      linear-gradient(#111318 25%,#0f1116 25%,#0f1116 50%,transparent 50%,transparent 75%,#15171d 75%,#15171d);
+    background-size:20px 20px;
+    background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0;
+  }
+  .panel{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .panel::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.55),transparent);pointer-events:none}
+  .panel.hot::before{background:linear-gradient(90deg,transparent,rgba(255,42,60,.7),transparent)}
+  .eyebrow{font-family:var(--head);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:flex;gap:10px;align-items:center}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--red)}
+  h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;text-wrap:balance}
+  h2{font-size:clamp(30px,4.4vw,50px);text-transform:uppercase;letter-spacing:-.005em}
+  .lead{color:var(--muted);max-width:60ch;text-wrap:pretty}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--head);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:15px 22px;border-radius:6px;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 0 0 rgba(255,42,60,0)}
+  .btn-red:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(255,42,60,.7)}
+  .btn-ghost{border-color:#39404f;color:var(--fg)}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(9,10,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:20px;letter-spacing:.04em}
+  .logo b{color:var(--red)}
+  .logo span{color:var(--muted);font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+  .logo i{width:1px;height:20px;background:#3a404d}
+  .links{display:flex;gap:28px;font-family:var(--head);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .links a:hover{color:var(--fg)}
+  .nav .btn{padding:10px 16px;font-size:13px}
+  @media (max-width:900px){.links{display:none}}
+  @media (max-width:480px){.logo span,.logo i{display:none}}
+
+  /* HERO */
+  .hero{position:relative;padding:70px 0 90px;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 25%,rgba(9,10,13,.55) 70%,rgba(9,10,13,.85));pointer-events:none}
+  .hero .carbon-bg{position:absolute;inset:0;opacity:.6}
+  .hero-grid{position:relative;z-index:2;display:flex;align-items:center;gap:40px}
+  .hero-copy{flex:1 1 52%;display:flex;flex-direction:column;gap:24px}
+  .badge{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;padding:8px 14px;border:1px solid rgba(0,229,255,.35);border-radius:999px;font-family:var(--head);font-size:13px;letter-spacing:.06em;color:var(--cyan);background:rgba(0,229,255,.06)}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .hero h1{font-size:clamp(38px,6vw,78px);text-transform:uppercase;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .hero .lead{font-size:clamp(17px,1.6vw,19px)}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .turbo-wrap{flex:1 1 48%;position:relative;display:flex;justify-content:center}
+  #turbo{width:100%;max-width:540px;height:auto;overflow:visible}
+  .turbo-tag{position:absolute;font-family:var(--head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .turbo-tag::before{content:"";width:18px;height:1px;background:currentColor}
+  .tag-in{top:8%;left:4%}
+  .tag-out{bottom:6%;right:2%;color:#ff8a3c}
+  @media (max-width:900px){
+    .hero{padding:40px 0 70px}
+    .hero-grid{flex-direction:column-reverse;gap:10px}
+    .turbo-wrap{width:100%;max-width:360px}
+    .hero::after{background:linear-gradient(180deg,rgba(9,10,13,.6),var(--bg) 70%)}
+  }
+
+  /* HUD */
+  .hud{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;gap:0;font-family:var(--head);border:1px solid #2a2f3b;border-radius:10px;background:rgba(10,11,15,.9);backdrop-filter:blur(8px);box-shadow:0 20px 40px -20px #000}
+  .hud > div{padding:10px 16px;display:flex;flex-direction:column;gap:3px;min-width:92px}
+  .hud > div + div{border-left:1px solid #2a2f3b}
+  .hud small{font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+  .hud strong{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+  .hud .rpm strong{color:var(--fg)}
+  .hud .boost strong{color:var(--red)}
+  .hud .bar{height:4px;width:100%;background:#1d2029;border-radius:2px;overflow:hidden}
+  .hud .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--red))}
+  .hud .obd strong{font-size:14px;color:var(--cyan);display:flex;align-items:center;gap:7px;letter-spacing:.06em}
+  .hud .obd strong::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  @media (max-width:600px){
+    .hud{left:10px;bottom:10px;right:auto}
+    .hud > div{padding:8px 10px;min-width:0}
+    .hud strong{font-size:16px}
+    .hud .obd strong{font-size:11px}
+    .hud small{font-size:9px;letter-spacing:.12em}
+  }
+
+  section{padding:110px 0}
+  @media (max-width:700px){section{padding:76px 0}}
+  .sec-head{display:flex;flex-direction:column;gap:16px;margin-bottom:48px}
+
+  /* SERVICES */
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .svc{grid-column:span 2;padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--panel);transition:border-color .25s,transform .25s}
+  .svc:hover{border-color:#3b4252;transform:translateY(-3px)}
+  .svc.wide{grid-column:span 3}
+  .svc .ic{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);color:var(--cyan)}
+  .svc.hot .ic{color:var(--red)}
+  .svc .ic svg{width:22px;height:22px}
+  .svc h3{font-size:22px;text-transform:uppercase}
+  .svc p{color:var(--muted);font-size:15px}
+  .svc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .svc li{font-family:var(--head);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--line);border-radius:4px;color:#b8bdc8}
+  @media (max-width:900px){.svc,.svc.wide{grid-column:span 3}}
+  @media (max-width:620px){.svc,.svc.wide{grid-column:span 6}}
+
+  /* ECU / SCOPE */
+  .ecu{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ecu-grid{display:flex;gap:48px;align-items:center}
+  .ecu-copy{flex:1 1 40%;display:flex;flex-direction:column;gap:22px}
+  .scope{flex:1 1 60%;padding:18px;background:#07080b}
+  .scope-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--head);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;flex-wrap:wrap}
+  .legend{display:flex;gap:16px}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .legend span::before{content:"";width:14px;height:2px;background:currentColor}
+  .lg-c{color:var(--cyan)} .lg-r{color:var(--red)}
+  #scope{display:block;width:100%;height:320px;border-radius:6px;background:#050608}
+  .readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .readouts div{border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+  .readouts small{font-family:var(--head);font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+  .readouts strong{font-family:var(--head);font-size:20px;font-variant-numeric:tabular-nums}
+  .checks{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .checks li{display:flex;gap:12px;align-items:flex-start;color:#c7cbd4}
+  .checks li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;background:var(--cyan);transform:rotate(45deg)}
+  @media (max-width:900px){.ecu-grid{flex-direction:column;align-items:stretch}#scope{height:240px}}
+
+  /* TRUST */
+  .trust-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+  .trust-main{padding:40px;display:flex;flex-direction:column;gap:22px;justify-content:space-between}
+  .years{display:flex;align-items:flex-end;gap:18px}
+  .years strong{font-family:var(--head);font-size:clamp(90px,12vw,150px);line-height:.8;color:var(--red)}
+  .years span{font-family:var(--head);text-transform:uppercase;letter-spacing:.12em;font-size:14px;color:var(--muted);padding-bottom:8px}
+  .trust-side{display:flex;flex-direction:column;gap:16px}
+  .trust-card{padding:26px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
+  .trust-card h3{font-size:20px;text-transform:uppercase}
+  .trust-card p{color:var(--muted);font-size:15px}
+  blockquote{font-family:var(--head);font-size:clamp(20px,2.2vw,26px);line-height:1.3;border-left:2px solid var(--red);padding-left:18px;text-wrap:pretty}
+  .reviews-link{color:var(--cyan);font-family:var(--head);font-size:13px;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center}
+  .reviews-link:hover{text-decoration:underline}
+  @media (max-width:900px){.trust-grid{grid-template-columns:1fr}.trust-main{padding:28px}}
+
+  /* CONTACT */
+  .contact{border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .c-card{padding:30px;background:var(--panel);display:flex;flex-direction:column;gap:20px}
+  .c-card h3{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .big{font-family:var(--head);font-size:clamp(22px,2.6vw,30px);font-weight:600;line-height:1.2}
+  .rows{display:flex;flex-direction:column}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .row:last-child{border-bottom:0}
+  .row span:first-child{color:var(--muted)}
+  .row.today span{color:var(--fg)}
+  .row.today span:first-child::after{content:" · oggi";color:var(--cyan)}
+  .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid var(--line);align-self:flex-start}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .status.open{color:var(--cyan);border-color:rgba(0,229,255,.4)} .status.open i{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  .status.closed{color:var(--red);border-color:rgba(255,42,60,.4)} .status.closed i{background:var(--red)}
+  .phones{display:flex;flex-direction:column;gap:12px}
+  .phones a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;transition:border-color .2s}
+  .phones a:hover{border-color:var(--cyan)}
+  .phones small{color:var(--muted);font-family:var(--head);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+  .phones strong{font-family:var(--head);font-size:20px;font-variant-numeric:tabular-nums}
+  .extras{display:flex;flex-direction:column;gap:8px;color:#c7cbd4;font-size:15px}
+  @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+  footer{border-top:1px solid var(--line);padding:50px 0 110px;color:var(--muted);font-size:14px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px}
+  .foot > div{display:flex;flex-direction:column;gap:8px}
+  .foot h4{font-family:var(--head);color:var(--fg);font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px}
+  .foot a:hover{color:var(--fg)}
+  .copy{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
+
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.07)}
+  .wa-float svg{width:30px;height:30px}
+  .wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ping 2.2s infinite}
+  @keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.wa-float::after,.badge .dot{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="Principale">
+    <a href="#top" class="logo" aria-label="PIT STOP Melas Michele, torna su"><b>PIT STOP</b><i aria-hidden="true"></i><span>Melas Michele</span></a>
+    <div class="links">
+      <a href="#servizi">Servizi</a>
+      <a href="#centraline">Centraline</a>
+      <a href="#fiducia">Chi siamo</a>
+      <a href="#contatti">Contatti</a>
+    </div>
+    <a class="btn btn-red" href="https://wa.me/393492988433" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+      WhatsApp Diretto
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="carbon carbon-bg" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><span class="dot" aria-hidden="true"></span>Oltre 20 anni di esperienza a Vallefoglia (PU)</span>
+        <h1 id="hero-title">Meccatronica, <em>Centraline</em> e Restauro Auto &amp; Moto</h1>
+        <p class="lead">Dalla diagnosi elettronica avanzata all&apos;ottimizzazione delle prestazioni, fino al restauro meccanico di veicoli d&apos;epoca.</p>
+        <div class="ctas">
+          <a class="btn btn-red" href="https://wa.me/393492988433" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+            Scrivici su WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="tel:+393492988433">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            Chiama in Officina
+          </a>
+        </div>
+      </div>
+
+      <div class="turbo-wrap">
+        <span class="turbo-tag tag-in" aria-hidden="true">Aspirazione</span>
+        <span class="turbo-tag tag-out" aria-hidden="true">Lato scarico</span>
+        <svg id="turbo" viewBox="0 0 420 420" role="img" aria-label="Illustrazione animata di un turbocompressore: la girante accelera durante lo scorrimento della pagina">
+          <defs>
+            <radialGradient id="metal" cx="45%" cy="40%" r="70%">
+              <stop offset="0" stop-color="#3a3f4b"/>
+              <stop offset=".6" stop-color="#1c1f27"/>
+              <stop offset="1" stop-color="#0d0f14"/>
+            </radialGradient>
+            <linearGradient id="bladeG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d7dbe3"/>
+              <stop offset="1" stop-color="#6c7383"/>
+            </linearGradient>
+            <radialGradient id="heat" cx="80%" cy="80%" r="75%">
+              <stop offset="0" stop-color="#ffd27a"/>
+              <stop offset=".35" stop-color="#ff7a2a"/>
+              <stop offset=".75" stop-color="#ff2a3c"/>
+              <stop offset="1" stop-color="#ff2a3c" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+            <filter id="blurDisc"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+
+          <!-- heat halo -->
+          <g id="heatHalo" opacity="0">
+            <ellipse cx="330" cy="330" rx="90" ry="90" fill="url(#heat)" filter="url(#glow)"/>
+          </g>
+
+          <!-- volute (snail) -->
+          <path id="volute" fill="url(#metal)" stroke="#4a5060" stroke-width="2"/>
+          <path id="voluteHeat" fill="url(#heat)" opacity="0"/>
+          <path id="voluteRidge" fill="none" stroke="#5a6172" stroke-width="1.2" opacity=".7"/>
+
+          <!-- outlet flange -->
+          <rect x="300" y="352" width="76" height="14" rx="3" fill="#2a2e38" stroke="#4a5060"/>
+          <rect id="flangeHeat" x="300" y="352" width="76" height="14" rx="3" fill="#ff5a2a" opacity="0"/>
+          <g fill="#0b0c10" stroke="#5a6172"><circle cx="310" cy="359" r="3"/><circle cx="366" cy="359" r="3"/></g>
+
+          <!-- bolts on volute -->
+          <g id="bolts" fill="#14161c" stroke="#5a6172" stroke-width="1.2"></g>
+
+          <!-- inlet -->
+          <circle cx="200" cy="200" r="104" fill="#07080b" stroke="#596071" stroke-width="3"/>
+          <circle cx="200" cy="200" r="98" fill="none" stroke="#2a2f3a" stroke-width="6"/>
+          <circle id="inletGlow" cx="200" cy="200" r="96" fill="none" stroke="#00e5ff" stroke-width="1.5" opacity=".35"/>
+
+          <!-- wheel -->
+          <circle id="motionDisc" cx="200" cy="200" r="88" fill="#9aa1af" opacity="0" filter="url(#blurDisc)"/>
+          <g id="wheel"></g>
+          <circle cx="200" cy="200" r="22" fill="#2a2e38" stroke="#8a91a0" stroke-width="2"/>
+          <circle cx="200" cy="200" r="11" fill="#14161c" stroke="#b5bbc6" stroke-width="1.5"/>
+          <polygon points="200,193 206,196.5 206,203.5 200,207 194,203.5 194,196.5" fill="#6c7383"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="servizi" aria-labelledby="servizi-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Servizi specializzati</span>
+        <h2 id="servizi-title">Dalla centralina al bullone</h2>
+        <p class="lead">Un&apos;unica officina per elettronica, meccanica e passione: ogni veicolo entra con un problema ed esce con una soluzione.</p>
+      </div>
+      <div class="grid">
+        <article class="svc panel hot wide reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></div>
+          <h3>Ottimizzazione Centraline Motore</h3>
+          <p>Mappature personalizzate per più prestazioni ed efficienza, su auto nuove e usate, fino agli interventi in chiave sportiva.</p>
+          <ul><li>Mappature</li><li>Prestazioni</li><li>Interventi sportivi</li></ul>
+        </article>
+        <article class="svc panel wide reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg></div>
+          <h3>Diagnosi Computerizzata &amp; Elettrauto</h3>
+          <p>Ricerca guasti complessi con strumentazione di ultima generazione e interventi su impianti elettrici ed elettronici.</p>
+          <ul><li>Diagnosi OBD</li><li>Impianti elettrici</li><li>Guasti complessi</li></ul>
+        </article>
+        <article class="svc panel reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+          <h3>Meccanica Auto e Moto a 360°</h3>
+          <p>Riparazioni ordinarie e straordinarie dalla A alla Z, con la stessa cura per le due e le quattro ruote.</p>
+        </article>
+        <article class="svc panel hot reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg></div>
+          <h3>Restauro Veicoli d&apos;Epoca</h3>
+          <p>Restauro meccanico artigianale per auto e moto storiche, nel rispetto dell&apos;originalità.</p>
+        </article>
+        <article class="svc panel reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
+          <h3>Revisioni Auto e Moto</h3>
+          <p>Servizio revisioni con controllo preventivo, per arrivare al collaudo senza sorprese.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECU -->
+  <section id="centraline" class="ecu carbon" aria-labelledby="ecu-title">
+    <div class="wrap ecu-grid">
+      <div class="ecu-copy reveal">
+        <span class="eyebrow">Centraline &amp; elettronica</span>
+        <h2 id="ecu-title">Leggiamo il motore come un tracciato</h2>
+        <p class="lead">Prima di toccare una mappa analizziamo i dati: coppia, potenza, sensori e parametri della centralina. Ogni intervento è misurato e verificato.</p>
+        <ul class="checks">
+          <li>Lettura e analisi dei parametri della centralina</li>
+          <li>Curve di coppia e potenza ottimizzate in sicurezza</li>
+          <li>Verifica finale su strada e in diagnosi</li>
+        </ul>
+      </div>
+      <div class="scope panel reveal" role="img" aria-label="Oscilloscopio animato con curve di coppia e potenza">
+        <div class="scope-top">
+          <span>CH1 · CH2 &nbsp;/&nbsp; Sweep RPM</span>
+          <div class="legend"><span class="lg-c">Coppia</span><span class="lg-r">Potenza</span></div>
+        </div>
+        <canvas id="scope"></canvas>
+        <div class="readouts" aria-hidden="true">
+          <div><small>RPM</small><strong id="sRpm">0</strong></div>
+          <div><small>Coppia Nm</small><strong id="sTq" style="color:var(--cyan)">0</strong></div>
+          <div><small>Potenza CV</small><strong id="sPw" style="color:var(--red)">0</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section id="fiducia" aria-labelledby="fiducia-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Fiducia &amp; recensioni</span>
+        <h2 id="fiducia-title">Il meccanico di fiducia della zona</h2>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-main panel hot carbon reveal">
+          <div class="years"><strong>20+</strong><span>Anni di esperienza<br>in officina</span></div>
+          <blockquote>Michele Melas, Tecnico Meccatronico: competenza, onestà e la disponibilità di esserci anche quando l&apos;auto ti lascia a piedi.</blockquote>
+          <a class="reviews-link" href="https://www.google.com/maps/search/?api=1&query=PIT+STOP+Autofficina+Elettrauto+Melas+Michele+Vallefoglia" target="_blank" rel="noopener">Leggi le recensioni su Google →</a>
+        </div>
+        <div class="trust-side">
+          <div class="trust-card panel reveal">
+            <h3>Tecnico Meccatronico qualificato</h3>
+            <p>Meccanica ed elettronica nella stessa persona: la diagnosi è precisa perché chi la fa conosce l&apos;intero veicolo.</p>
+          </div>
+          <div class="trust-card panel hot reveal">
+            <h3>Disponibili nelle emergenze</h3>
+            <p>Quando serve davvero, Michele risponde. È questo che i clienti di Vallefoglia e dintorni ricordano di più.</p>
+          </div>
+          <div class="trust-card panel reveal">
+            <h3>Clienti che tornano</h3>
+            <p>Famiglie, motociclisti e appassionati d&apos;epoca si affidano a PIT STOP da anni, con il passaparola come miglior biglietto da visita.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contatti" class="contact" aria-labelledby="contatti-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Orari, contatti e dove siamo</span>
+        <h2 id="contatti-title">Passa in officina</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="c-card panel reveal">
+          <h3>Dove siamo</h3>
+          <p class="big">Via dei Cipressi, 18<br>61022 Vallefoglia (PU)</p>
+          <div class="phones">
+            <a href="https://wa.me/393492988433" target="_blank" rel="noopener"><small>Cellulare / WhatsApp</small><strong>349 298 8433</strong></a>
+            <a href="tel:+390721491788"><small>Telefono fisso</small><strong>0721 491788</strong></a>
+          </div>
+          <div class="extras">
+            <span>Pagamenti: carte di credito, Bancomat e NFC</span>
+            <span>Ingresso e parcheggio accessibili</span>
+          </div>
+          <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&query=Via+dei+Cipressi+18+61022+Vallefoglia+PU" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Apri su Google Maps
+          </a>
+        </div>
+        <div class="c-card panel hot reveal">
+          <h3>Orari di apertura</h3>
+          <span class="status" id="status"><i></i><span>—</span></span>
+          <div class="rows" id="hours">
+            <div class="row" data-days="1,2,3,4,5"><span>Lunedì – Venerdì</span><span>08:00–12:00 · 14:00–19:00</span></div>
+            <div class="row" data-days="6"><span>Sabato</span><span>08:00–12:00</span></div>
+            <div class="row" data-days="0"><span>Domenica</span><span>Chiuso</span></div>
+          </div>
+          <p class="lead" style="font-size:15px">Per urgenze fuori orario scrivi su WhatsApp: rispondiamo appena possibile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo"><b>PIT STOP</b><i aria-hidden="true"></i><span>Melas Michele</span></a>
+        <span>Autofficina Elettrauto · Meccatronica · Centraline · Restauro d&apos;epoca</span>
+      </div>
+      <div>
+        <h4>Contatti</h4>
+        <a href="https://wa.me/393492988433" target="_blank" rel="noopener">WhatsApp 349 298 8433</a>
+        <a href="tel:+390721491788">Tel. 0721 491788</a>
+        <span>Via dei Cipressi, 18 – 61022 Vallefoglia (PU)</span>
+      </div>
+      <div>
+        <h4>Orari</h4>
+        <span>Lun–Ven 08:00–12:00 / 14:00–19:00</span>
+        <span>Sab 08:00–12:00 · Dom chiuso</span>
+      </div>
+      <div>
+        <h4>Sezioni</h4>
+        <a href="#servizi">Servizi</a>
+        <a href="#centraline">Centraline</a>
+        <a href="#fiducia">Chi siamo</a>
+      </div>
+    </div>
+    <div class="copy">© <span id="year"></span> PIT STOP Autofficina Elettrauto di Melas Michele · Vallefoglia (PU)</div>
+  </div>
+</footer>
+
+<!-- HUD -->
+<div class="hud" aria-hidden="true">
+  <div class="rpm"><small>RPM</small><strong id="hRpm">900</strong></div>
+  <div class="boost"><small>Turbo bar</small><strong id="hBar">0.2</strong><span class="bar"><i id="hBarFill"></i></span></div>
+  <div class="obd"><small>Diagnosi OBD</small><strong>OK</strong></div>
+</div>
+
+<a class="wa-float" href="https://wa.me/393492988433" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const CX = 200, CY = 200;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Build volute (spiral snail) ---------- */
+  const R0 = 112, R1 = 172, STEPS = 90;
+  const pt = (r, a) => [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+  let outer = [];
+  for (let i = 0; i <= STEPS; i++) {
+    const t = i / STEPS, a = t * Math.PI * 2;
+    outer.push(pt(R0 + (R1 - R0) * t, a));
+  }
+  // outlet tube: tangent downward at angle 0 (right side), from x=CX+R0..CX+R1
+  const xIn = CX + R0 - 6, xOut = CX + R1;
+  let d = `M ${xIn} ${CY} `;
+  d += outer.map(p => `L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+  d += ` L ${xOut - 4} 352 L ${xIn + 8 + 100 - 100} 352 Z`;
+  // simpler: close via outlet bottom back to inner start
+  d = `M ${xIn} ${CY} ` + outer.map(p => `L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ') +
+      ` L ${xOut - 2} 352 L 304 352 L ${xIn} ${CY + 30} Z`;
+  document.getElementById('volute').setAttribute('d', d);
+
+  // heat overlay: last ~40% of spiral + outlet (scarico side)
+  let hd = '';
+  const startT = 0.55;
+  const outerSeg = [], innerSeg = [];
+  for (let i = 0; i <= 50; i++) {
+    const t = startT + (1 - startT) * (i / 50), a = t * Math.PI * 2;
+    outerSeg.push(pt(R0 + (R1 - R0) * t, a));
+    innerSeg.push(pt(108, a));
+  }
+  hd = 'M ' + outerSeg.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L ') +
+       ` L ${xOut - 2} 352 L 304 352 L ${xIn} ${CY + 30} L ` +
+       innerSeg.reverse().map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L ') + ' Z';
+  document.getElementById('voluteHeat').setAttribute('d', hd);
+
+  // ridge line
+  let rd = '';
+  for (let i = 0; i <= STEPS; i++) {
+    const t = i / STEPS, a = t * Math.PI * 2;
+    const p = pt(110 + (R1 - R0) * t * 0.55, a);
+    rd += (i ? ' L ' : 'M ') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+  }
+  document.getElementById('voluteRidge').setAttribute('d', rd);
+
+  // bolts
+  const bolts = document.getElementById('bolts');
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI * 2 + 0.2, p = pt(106 + 6, a);
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', 3.2);
+    bolts.appendChild(c);
+  }
+
+  /* ---------- Build compressor wheel ---------- */
+  const wheel = document.getElementById('wheel');
+  const blade = (a, rIn, rOut, sweep, w, color) => {
+    const p0 = pt(rIn, a), p2 = pt(rOut, a + sweep), p1 = pt((rIn + rOut) / 2, a + sweep * 0.25);
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', `M ${p0[0]} ${p0[1]} Q ${p1[0]} ${p1[1]} ${p2[0]} ${p2[1]}`);
+    path.setAttribute('stroke', color); path.setAttribute('stroke-width', w);
+    path.setAttribute('stroke-linecap', 'round'); path.setAttribute('fill', 'none');
+    wheel.appendChild(path);
+  };
+  const disc = document.createElementNS(NS, 'circle');
+  disc.setAttribute('cx', CX); disc.setAttribute('cy', CY); disc.setAttribute('r', 90);
+  disc.setAttribute('fill', '#181b22'); disc.setAttribute('stroke', '#363b47');
+  wheel.appendChild(disc);
+  const N = 9;
+  for (let i = 0; i < N; i++) {
+    const a = i / N * Math.PI * 2;
+    blade(a, 20, 88, 0.85, 6, 'url(#bladeG)');
+    blade(a + Math.PI / N, 46, 88, 0.6, 4, '#8d94a3');
+  }
+
+  /* ---------- Engine state ---------- */
+  const IDLE = 900, MAX = 7600;
+  let rpm = IDLE, target = IDLE, lastY = scrollY, lastT = performance.now(), angle = 0;
+  const hRpm = document.getElementById('hRpm'), hBar = document.getElementById('hBar'), hFill = document.getElementById('hBarFill');
+  const heatHalo = document.getElementById('heatHalo'), vHeat = document.getElementById('voluteHeat'),
+        fHeat = document.getElementById('flangeHeat'), mDisc = document.getElementById('motionDisc'),
+        inlet = document.getElementById('inletGlow');
+
+  addEventListener('scroll', () => {
+    const now = performance.now(), dt = Math.max(16, now - lastT);
+    const v = Math.abs(scrollY - lastY) / dt; // px/ms
+    target = Math.min(MAX, IDLE + v * 3200 + 1200);
+    lastY = scrollY; lastT = now;
+  }, { passive: true });
+
+  let prev = performance.now(), hudTick = 0;
+  function frame(now) {
+    const dt = Math.min(50, now - prev) / 1000; prev = now;
+    // decay target toward idle
+    target += (IDLE - target) * Math.min(1, dt * 1.6);
+    const k = target > rpm ? 6 : 1.8;
+    rpm += (target - rpm) * Math.min(1, dt * k);
+    const load = (rpm - IDLE) / (MAX - IDLE);
+    const boost = 0.2 + Math.max(0, load) * 1.6;
+
+    if (!reduce) angle = (angle + rpm * 0.06 * dt * 6) % 360;
+    wheel.setAttribute('transform', `rotate(${angle.toFixed(2)} ${CX} ${CY})`);
+    mDisc.setAttribute('opacity', (Math.max(0, load - 0.2) * 0.35).toFixed(3));
+    vHeat.setAttribute('opacity', (load * 0.85).toFixed(3));
+    fHeat.setAttribute('opacity', (load * 0.9).toFixed(3));
+    heatHalo.setAttribute('opacity', (load * 0.9).toFixed(3));
+    inlet.setAttribute('opacity', (0.25 + load * 0.6).toFixed(3));
+
+    if ((hudTick += dt) > 0.05) {
+      hudTick = 0;
+      hRpm.textContent = Math.round(rpm / 10) * 10;
+      hBar.textContent = boost.toFixed(1);
+      hFill.style.width = ((boost - 0.2) / 1.6 * 100).toFixed(1) + '%';
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- Oscilloscope ---------- */
+  const cv = document.getElementById('scope'), ctx = cv.getContext('2d');
+  const sRpm = document.getElementById('sRpm'), sTq = document.getElementById('sTq'), sPw = document.getElementById('sPw');
+  let W = 0, H = 0;
+  const resize = () => {
+    const dpr = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect();
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize(); addEventListener('resize', resize);
+
+  const torque = x => { // x 0..1 (1000..7000 rpm)
+    const plateau = 1 - Math.pow(Math.max(0, x - 0.55) / 0.45, 2) * 0.45;
+    const rise = 1 - Math.exp(-x * 6);
+    return 0.12 + 0.78 * rise * plateau;
+  };
+  const power = x => torque(x) * (0.15 + x * 1.05) * 0.95;
+
+  let sweep = 0, scopeVisible = false;
+  new IntersectionObserver(e => scopeVisible = e[0].isIntersecting).observe(cv);
+
+  function drawScope(now) {
+    requestAnimationFrame(drawScope);
+    if (!scopeVisible || !W) return;
+    sweep += reduce ? 1 : 0.0045;
+    if (sweep > 1.25) sweep = 0;
+    const pad = { l: 34, r: 12, t: 12, b: 24 };
+    const gw = W - pad.l - pad.r, gh = H - pad.t - pad.b;
+    ctx.clearRect(0, 0, W, H);
+
+    // grid
+    ctx.strokeStyle = 'rgba(0,229,255,0.08)'; ctx.lineWidth = 1;
+    for (let i = 0; i <= 10; i++) { const x = pad.l + gw * i / 10; ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + gh); ctx.stroke(); }
+    for (let i = 0; i <= 6; i++) { const y = pad.t + gh * i / 6; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + gw, y); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(0,229,255,0.22)';
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t + gh / 2); ctx.lineTo(pad.l + gw, pad.t + gh / 2); ctx.stroke();
+    ctx.fillStyle = '#5d6473'; ctx.font = '10px "Chakra Petch", sans-serif';
+    for (let i = 1; i <= 7; i++) { const x = pad.l + gw * (i - 1) / 6; ctx.fillText(i + 'k', x - 6, H - 8); }
+
+    const head = Math.min(1, sweep);
+    const jitter = t => (Math.sin(t * 90 + now / 90) * 0.006 + Math.sin(t * 37 - now / 140) * 0.004);
+    const trace = (fn, color, scale) => {
+      ctx.beginPath();
+      const n = Math.floor(gw * head);
+      for (let i = 0; i <= n; i++) {
+        const x = i / gw, y = fn(x) * scale + jitter(x);
+        const px = pad.l + i, py = pad.t + gh - y * gh;
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      }
+      ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.shadowColor = color; ctx.shadowBlur = 10; ctx.stroke(); ctx.shadowBlur = 0;
+      const hy = pad.t + gh - fn(head) * scale * gh;
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(pad.l + gw * head, hy, 3.5, 0, 7); ctx.fill();
+    };
+    // stock reference
+    ctx.setLineDash([4, 5]); ctx.strokeStyle = 'rgba(150,158,172,.35)'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 0; i <= gw; i += 3) { const x = i / gw, py = pad.t + gh - power(x) * 0.8 * gh; i ? ctx.lineTo(pad.l + i, py) : ctx.moveTo(pad.l + i, py); }
+    ctx.stroke(); ctx.setLineDash([]);
+
+    trace(torque, '#00e5ff', 0.92);
+    trace(power, '#ff2a3c', 0.92);
+
+    // sweep line
+    ctx.strokeStyle = 'rgba(255,255,255,.18)';
+    ctx.beginPath(); ctx.moveTo(pad.l + gw * head, pad.t); ctx.lineTo(pad.l + gw * head, pad.t + gh); ctx.stroke();
+
+    const rpmNow = 1000 + head * 6000;
+    sRpm.textContent = Math.round(rpmNow / 10) * 10;
+    sTq.textContent = Math.round(torque(head) * 420);
+    sPw.textContent = Math.round(power(head) * 260);
+  }
+  requestAnimationFrame(drawScope);
+
+  /* ---------- Hours / status (Europe/Rome) ---------- */
+  const fmt = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+  const parts = Object.fromEntries(fmt.formatToParts(new Date()).map(p => [p.type, p.value]));
+  const dayMap = { dom: 0, lun: 1, mar: 2, mer: 3, gio: 4, ven: 5, sab: 6 };
+  const day = dayMap[parts.weekday.toLowerCase().slice(0, 3)];
+  const mins = (+parts.hour % 24) * 60 + (+parts.minute);
+  const slots = day >= 1 && day <= 5 ? [[480, 720], [840, 1140]] : day === 6 ? [[480, 720]] : [];
+  const open = slots.some(([a, b]) => mins >= a && mins < b);
+  const st = document.getElementById('status');
+  st.classList.add(open ? 'open' : 'closed');
+  st.querySelector('span').textContent = open ? 'Aperto ora' : 'Chiuso ora';
+  document.querySelectorAll('#hours .row').forEach(r => { if (r.dataset.days.split(',').map(Number).includes(day)) r.classList.add('today'); });
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- Reveal ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+})();
+</script>
+</body>
+</html>
